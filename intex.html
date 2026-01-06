@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Carta para Mon 💖</title>
+  <style>
+    body {
+      background: radial-gradient(circle at center, #1a1a2e, #000);
+      color: white;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    /* Sobre cerrado */
+    #sobre {
+      width: 250px;
+      height: 150px;
+      background: #ffcccc;
+      margin: 100px auto;
+      position: relative;
+      cursor: pointer;
+      border: 2px solid #b22222;
+      border-radius: 10px;
+      transition: transform 0.5s;
+    }
+    #sobre:hover {
+      transform: scale(1.05);
+    }
+    #sobre::before {
+      content: "De: Los reyes magos\nPara: Mon 💖";
+      white-space: pre;
+      position: absolute;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-weight: bold;
+      color: #660000;
+      text-align: center;
+    }
+
+    /* Carta */
+    #carta {
+      display: none;
+      background: #fff;
+      color: #000;
+      width: 400px;
+      margin: 50px auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 20px #ff69b4;
+      animation: aparecer 1s ease forwards;
+      position: relative;
+      z-index: 10;
+    }
+
+    @keyframes aparecer {
+      from {opacity: 0; transform: scale(0.8);}
+      to {opacity: 1; transform: scale(1);}
+    }
+
+    /* Botones */
+    button {
+      margin: 10px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .si { background: #4CAF50; color: white; }
+    .no { background: #f44336; color: white; }
+
+    /* Agujero negro */
+    #agujero {
+      display: none;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, black, #000000 80%, transparent);
+      margin: 100px auto;
+      animation: absorber 3s forwards;
+    }
+    @keyframes absorber {
+      from {transform: scale(1);}
+      to {transform: scale(0);}
+    }
+
+    /* Estrellas flotando */
+    .estrella {
+      position: absolute;
+      font-size: 20px;
+      animation: flotar 6s infinite linear;
+    }
+    @keyframes flotar {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-200px); opacity: 0; }
+    }
+
+    /* Flores cayendo */
+    .flor {
+      position: absolute;
+      font-size: 25px;
+      animation: caer 5s infinite linear;
+    }
+    @keyframes caer {
+      from { transform: translateY(-50px); opacity: 1; }
+      to { transform: translateY(400px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="sobre"></div>
+
+  <div id="carta">
+    <p>Querida Mon,<br>
+    Este año tuvimos muchísimos regalos que entregar y no nos dio tiempo de dejar tu regalo.  
+    Desde lo más profundo de nuestros corazones te pedimos la más sincera de las disculpas y te pedimos que no te desesperes.  
+    Te prometemos que antes de terminar enero, tú tienes tu regalo.</p>
+
+    <h3>¿Aceptas?</h3>
+    <button class="si" onclick="respuesta('si')">Sí</button>
+    <button class="no" onclick="respuesta('no')">No</button>
+
+    <p id="mensaje"></p>
+  </div>
+
+  <div id="agujero"></div>
+
+  <script>
+    const sobre = document.getElementById("sobre");
+    const carta = document.getElementById("carta");
+    const agujero = document.getElementById("agujero");
+    const mensaje = document.getElementById("mensaje");
+
+    sobre.onclick = () => {
+      sobre.style.display = "none";
+      carta.style.display = "block";
+      crearEstrellas();
+      crearFlores();
+    };
+
+    function respuesta(opcion) {
+      if(opcion === "si") {
+        mensaje.textContent = "Muchas gracias por tu comprensión Mon, no te vamos a decepcionar 💖";
+      } else {
+        mensaje.textContent = "Discúlpanos de verdad, esperamos poder darte algo bueno el año que viene 🙏";
+      }
+
+      setTimeout(() => {
+        carta.style.display = "none";
+        sobre.style.display = "block";
+        setTimeout(() => {
+          sobre.style.display = "none";
+          agujero.style.display = "block";
+        }, 2000);
+      }, 4000);
+    }
+
+    // Generar estrellas
+    function crearEstrellas() {
+      for(let i=0; i<10; i++) {
+        let estrella = document.createElement("span");
+        estrella.textContent = "✨";
+        estrella.className = "estrella";
+        estrella.style.left = Math.random()*window.innerWidth + "px";
+        estrella.style.top = "300px";
+        document.body.appendChild(estrella);
+      }
+    }
+
+    // Generar flores
+    function crearFlores() {
+      for(let i=0; i<8; i++) {
+        let flor = document.createElement("span");
+        flor.textContent = "🌸";
+        flor.className = "flor";
+        flor.style.left = Math.random()*window.innerWidth + "px";
+        flor.style.top = "-50px";
+        document.body.appendChild(flor);
+      }
+    }
+  </script>
+
+</body>
+</html>
